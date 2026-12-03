@@ -52,7 +52,7 @@ python -m pytest
 Measured output of the full run recorded in `docs/checks/pytest.log`:
 
 ```text
-105 passed in 0.34s
+105 passed in 0.36s
 ```
 
 Regenerate the evidence artefacts (each exits 0 when every row matches):
