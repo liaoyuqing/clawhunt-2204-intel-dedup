@@ -117,7 +117,12 @@ def main() -> int:
     pytest_log = ROOT / "docs" / "checks" / "pytest.log"
     last = ""
     if pytest_log.exists():
-        lines = [line.strip() for line in pytest_log.read_text(encoding="utf-8").splitlines() if line.strip()]
+        raw = pytest_log.read_bytes()
+        if raw.startswith(b"\xff\xfe") or raw.startswith(b"\xfe\xff"):
+            text = raw.decode("utf-16")
+        else:
+            text = raw.decode("utf-8-sig", errors="replace")
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
         last = lines[-1] if lines else ""
     if last:
         add("ALL", "pytest_last_line", "all tests pass", last, "docs/checks/pytest.log", "passed" in last and "failed" not in last)

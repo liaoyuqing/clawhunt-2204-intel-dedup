@@ -10,4 +10,4 @@ AC3 | entries_for_whitespace_punctuation_pair   | 1 | 1 | tests/test_dedup_store
 AC3 | recorded_source_kinds                     | original,same_body | original,same_body | tests/test_dedup_store.py::test_whitespace_and_punctuation_variants_create_one_entry
 AC3 | entries_at_day_89                         | 1 | 1 | tests/test_dedup_store.py::test_body_window_keeps_matches_inside_ninety_days
 AC3 | entries_at_day_91                         | 2 | 2 | tests/test_dedup_store.py::test_body_window_expires_after_ninety_days
-ALL | pytest_last_line                          | all tests pass | ============================= 105 passed in 0.27s ============================= | docs/checks/pytest.log
+ALL | pytest_last_line                          | all tests pass | ============================= 105 passed in 0.30s ============================= | docs/checks/pytest.log

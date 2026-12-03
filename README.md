@@ -52,7 +52,7 @@ python -m pytest
 Measured output of the full run recorded in `docs/checks/pytest.log`:
 
 ```text
-105 passed in 0.27s
+105 passed in 0.34s
 ```
 
 Regenerate the evidence artefacts (each exits 0 when every row matches):
@@ -64,10 +64,11 @@ python tools/ac_evidence.py
 
 ```text
 cases=46 failures=0 table=case-table.md
-...
-AC3 | entries_at_day_91                         | 2 | 2 | tests/test_dedup_store.py::test_body_window_expires_after_ninety_days
-rows=11 mismatched=[]
+rows=12 mismatched=[]
 ```
+
+`ac_evidence.py` reads `docs/checks/pytest.log` as UTF-8 or UTF-16, so a
+shell redirect that writes UTF-16 on Windows still produces the same rows.
 
 ## API
 
