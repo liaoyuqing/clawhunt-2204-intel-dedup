@@ -1,0 +1,13 @@
+AC | item | expected | actual | evidence
+AC1 | url_case_count                            | >= 30 | 46 | tests/url_case_table.py
+AC1 | url_cases_matching_expected               | 46/46 | 46/46 | docs/case-table.md
+AC1 | category_coverage                         | tracking/case/port/fragment/order/slash/percent/unicode/query | case/fragment/order/percent/port/query/slash/tracking/unicode | tests/test_url_canonical_cases.py::test_table_covers_every_required_category
+AC1 | naive_implementations_rejected            | 5/5 | 5/5 | tests/test_antipatterns.py::test_naive_url_implementation_fails_at_least_one_case
+AC2 | foreign_canonical_ignored                 | https://news.example.com/a?id=7 | https://news.example.com/a?id=7 | tests/test_rel_canonical.py::test_foreign_canonical_is_ignored_with_explicit_whitelist
+AC2 | foreign_canonical_ignored_default_rules   | https://news.example.com/a?id=7 | https://news.example.com/a?id=7 | tests/test_rel_canonical.py::test_foreign_canonical_is_ignored_with_default_whitelist
+AC2 | whitelisted_canonical_adopted             | https://mirror.example.org/story/9 | https://mirror.example.org/story/9 | tests/test_rel_canonical.py::test_whitelisted_second_host_is_adopted
+AC3 | entries_for_whitespace_punctuation_pair   | 1 | 1 | tests/test_dedup_store.py::test_whitespace_and_punctuation_variants_create_one_entry
+AC3 | recorded_source_kinds                     | original,same_body | original,same_body | tests/test_dedup_store.py::test_whitespace_and_punctuation_variants_create_one_entry
+AC3 | entries_at_day_89                         | 1 | 1 | tests/test_dedup_store.py::test_body_window_keeps_matches_inside_ninety_days
+AC3 | entries_at_day_91                         | 2 | 2 | tests/test_dedup_store.py::test_body_window_expires_after_ninety_days
+ALL | pytest_last_line                          | all tests pass | ============================= 105 passed in 0.27s ============================= | docs/checks/pytest.log
